@@ -1,0 +1,123 @@
+<odoo>
+
+    <record id="view_tcu_solicitud_tree" model="ir.ui.view">
+        <field name="name">tcu.solicitud.tree</field>
+        <field name="model">tcu.solicitud</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="nombre_estudiante"/>
+                <field name="periodo_id"/>
+                <field name="state"/>
+                <field name="request_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tcu_solicitud_form" model="ir.ui.view">
+        <field name="name">tcu.solicitud.form</field>
+        <field name="model">tcu.solicitud</field>
+        <field name="arch" type="xml">
+
+            <form>
+
+                <header>
+
+					<button name="action_review"
+							type="object"
+							string="En revisión"
+							class="btn-primary"
+							states="pendiente,rechazado,aprobado"/>
+
+					<button name="action_pending"
+							type="object"
+							string="Pendiente"
+							class="btn-warning"
+							states="revision"/>
+
+					<button name="action_approve"
+							type="object"
+							string="Aprobar"
+							class="btn-success"
+							states="revision,pendiente"/>
+
+					<button name="action_reject"
+							type="object"
+							string="Rechazar"
+							class="btn-danger"
+							states="revision,pendiente"/>
+
+					<button name="action_send_email"
+							type="object"
+							string="Enviar correo"
+							class="btn-info"
+							attrs="{
+								'invisible': [('state','=','revision')]
+							}"/>
+
+
+					<field name="state"
+						   widget="statusbar"
+						   statusbar_visible="revision,pendiente,aprobado,rechazado"/>
+
+				</header>
+
+                <sheet>
+
+                    <group string="Estudiante">
+
+                        <field name="manual_mode"/>
+
+                        <field name="nombre_estudiante"
+                               attrs="{'readonly': [('manual_mode','=',False)]}"/>
+
+                        <field name="telefono_estudiante"
+                               attrs="{'readonly': [('manual_mode','=',False)]}"/>
+
+                        <field name="carnet_estudiante"
+                               attrs="{'readonly': [('manual_mode','=',False)]}"/>
+							   
+                        <field name="correo_estudiante"
+                               attrs="{'readonly': [('manual_mode','=',False)]}"/>
+
+                        <field name="identificacion_estudiante"
+                               attrs="{'readonly': [('manual_mode','=',False)]}"/>
+
+                    </group>
+
+                    <group string="Solicitud TCU">
+                        <field name="periodo_id" readonly="1"/>
+                        <field name="tcu_place" readonly="1"/>
+                        <field name="responsible" readonly="1"/>
+                        <field name="request_date" readonly="1"/>
+                    </group>
+
+                    <group string="Control">
+
+						<field name="state" readonly="1"/>
+
+						<field name="show_observations" invisible="1"/>
+
+						<field name="observations" attrs="{'invisible': [('show_observations','=',False)], 'required': [('show_observations','=',True)]}"/>
+
+					</group>
+
+                    <group string="Documentos">
+
+						<field name="document_1" filename="document_1_name" readonly="1" attrs="{'invisible': [('document_1','=',False)]}"/>
+
+						<field name="document_1_name" invisible="1"/>
+
+						<field name="document_2" string="Carta" filename="document_2_name" readonly="1" attrs="{'invisible': [('document_2','=',False)]}"/>
+
+						<field name="document_2_name" invisible="1"/>
+
+					</group>
+
+                </sheet>
+
+            </form>
+
+        </field>
+    </record>
+
+</odoo>

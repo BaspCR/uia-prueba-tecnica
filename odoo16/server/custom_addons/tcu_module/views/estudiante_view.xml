@@ -1,0 +1,37 @@
+<odoo>
+
+    <record id="view_tcu_estudiante_tree" model="ir.ui.view">
+        <field name="name">tcu.estudiante.tree</field>
+        <field name="model">tcu.estudiante</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" string="Nombre del estudiante" />
+                <field name="identification" string="Identificación"/>
+                <field name="carnet" string="Carnet"/>
+                <field name="email" string="Correo electrónico"/>
+                <field name="phone" string="Teléfono"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tcu_estudiante_form" model="ir.ui.view">
+        <field name="name">tcu.estudiante.form</field>
+        <field name="model">tcu.estudiante</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+
+                    <group string="Información del estudiante">
+                        <field name="name" string="Nombre del estudiante" />
+						<field name="identification" string="Identificación"/>
+						<field name="carnet" string="Carnet"/>
+						<field name="email" string="Correo electrónico"/>
+						<field name="phone" string="Teléfono"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

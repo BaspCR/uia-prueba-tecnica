@@ -1,0 +1,27 @@
+<odoo>
+
+    <record id="mail_template_tcu_state_change" model="mail.template">
+        <field name="name">Cambio estado TCU</field>
+        <field name="model_id" ref="model_tcu_estudiante"/>
+        <field name="subject">Actualización de solicitud TCU</field>
+
+        <field name="email_to">${object.email}</field>
+
+        <field name="body_html">
+            <![CDATA[
+                <p>Hola ${object.name},</p>
+
+                <p>El estado de tu solicitud TCU ha cambiado a:</p>
+
+                <h3>${object.state}</h3>
+
+                <p>Observaciones:</p>
+                <p>${object.observations or 'Sin observaciones'}</p>
+
+                <br/>
+                <p>Saludos.</p>
+            ]]>
+        </field>
+    </record>
+
+</odoo>

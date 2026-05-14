@@ -1,0 +1,33 @@
+# Virtual env
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Windows
+Thumbs.db
+
+# Ignorar TODO Odoo excepto custom_addons
+odoo16/*
+!odoo16/server/
+odoo16/server/*
+!odoo16/server/custom_addons/
+!odoo16/server/custom_addons/tcu_module/
+
+# Cache
+.pytest_cache/
+
+# SQLite
+*.sqlite3

@@ -1,0 +1,21 @@
+<odoo>
+
+    <record id="action_tcu_periodo" model="ir.actions.act_window">
+        <field name="name">Periodos TCU</field>
+        <field name="res_model">tcu.periodo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_tcu_estudiante" model="ir.actions.act_window">
+        <field name="name">Estudiantes</field>
+        <field name="res_model">tcu.estudiante</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+	<record id="action_tcu_solicitud" model="ir.actions.act_window">
+        <field name="name">Solicitudes TCU</field>
+        <field name="res_model">tcu.solicitud</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+	
+</odoo>

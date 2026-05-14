@@ -1,0 +1,25 @@
+<odoo>
+
+    <menuitem id="menu_tcu_root"
+              name="TCU"
+              sequence="10"/>
+
+    <menuitem id="menu_tcu_periodo"
+              name="Periodos"
+              parent="menu_tcu_root"
+              action="action_tcu_periodo"
+			  sequence="1"/>
+
+	<menuitem id="menu_tcu_estudiante"
+              name="Estudiantes"
+              parent="menu_tcu_root"
+              action="action_tcu_estudiante"
+              sequence="2"/>
+			  
+    <menuitem id="menu_tcu_solicitud"
+              name="Solicitudes"
+              parent="menu_tcu_root"
+              action="action_tcu_solicitud"
+              sequence="2"/>
+			  
+</odoo>

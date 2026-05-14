@@ -1,0 +1,175 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TCU - Estudiantes</title>
+
+    <link rel="stylesheet" href="{% static 'students/css/styles.css' %}">
+</head>
+
+<body style="background: url('{% static 'students/img/fondo.jpg' %}') no-repeat center center fixed; background-size: cover;">
+
+<div class="container">
+
+    <div class="card">
+
+        <h2 class="title">Identificación</h2>
+
+        <input type="text" id="identificacion" placeholder="Ingrese su identificación">
+
+        <button id="btnBuscar" class="btn-buscar" onclick="buscar()">Buscar</button>
+
+        <!-- Información oculta -->
+        <div id="infoExtra" class="hidden">
+
+            <!-- DATOS ESTUDIANTE -->
+            <input type="text" id="name" placeholder="Nombre" disabled>
+            <input type="text" id="carnet" placeholder="Carnet" disabled>
+            <input type="text" id="phone" placeholder="Teléfono" disabled>
+            <input type="text" id="email" placeholder="Email" disabled>
+
+            <!-- PERIODOS -->
+            <select id="periodos">
+                <option value="">Seleccione periodo</option>
+            </select>
+
+            <!-- NUEVOS CAMPOS -->
+            <input type="text" id="tcu_place" placeholder="Lugar de TCU">
+            <input type="text" id="responsible" placeholder="Encargado del estudiante">
+
+            <!-- PDFs -->
+            <label>Identificación</label>
+			<input type="file" id="pdf1" name="pdf1" accept="application/pdf">
+
+			<label>Carta aceptación</label>
+			<input type="file" id="pdf2" name="pdf2" accept="application/pdf">
+	   
+			<button class="btn-enviar" onclick="enviarSolicitud()">Enviar</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function buscar() {
+
+    const identificacion = document.getElementById("identificacion").value;
+
+    if (!identificacion) {
+        alert("Ingrese una identificación");
+        return;
+    }
+
+    const btn = document.getElementById("btnBuscar");
+
+    btn.disabled = true;
+    btn.innerText = "Buscando...";
+
+    // estudiante
+    fetch(`/students/search/?identification=${identificacion}`)
+        .then(response => response.json())
+        .then(student => {
+
+            if (student.error) {
+                alert(student.error);
+                return;
+            }
+			window.solicitudId = student.id;
+			
+            document.getElementById("btnBuscar").style.display = "none";
+            document.getElementById("infoExtra").classList.remove("hidden");
+			document.getElementById("name").value = student.nombre_estudiante || "";
+			document.getElementById("carnet").value = student.carnet_estudiante || "";
+            document.getElementById("phone").value = student.telefono_estudiante || "";
+            document.getElementById("email").value = student.correo_estudiante || "";
+
+        })
+        .catch(error => {
+            console.error(error);
+            alert("Error consultando estudiante");
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerText = "Buscar";
+        });
+
+    // periodos
+	
+    fetch("/students/periodos/")
+    .then(res => res.json())
+    .then(data => {
+        const select = document.getElementById("periodos");
+        // limpiar SIEMPRE antes de cargar
+        select.innerHTML = '<option value="">Seleccione periodo</option>';
+
+        data.forEach(periodo => {
+            const option = document.createElement("option");
+
+            option.value = periodo.id;
+
+            const year = periodo.year || "Sin año"; 
+
+            option.text = `${periodo.name} - ${year}`;
+
+            select.appendChild(option);
+        });
+
+    })
+    .catch(err => console.error("Error cargando periodos", err));
+}
+
+
+function enviarSolicitud() {
+
+    const formData = new FormData();
+
+    formData.append("id", window.solicitudId);
+
+    formData.append("phone", document.getElementById("phone").value);
+    formData.append("email", document.getElementById("email").value);
+
+    formData.append("tcu_place", document.getElementById("tcu_place").value);
+
+    formData.append("responsible", document.getElementById("responsible").value);
+
+    formData.append("periodo_id",document.getElementById("periodos").value);
+
+    // PDFs
+    const pdf1 = document.getElementById("pdf1").files[0];
+    const pdf2 = document.getElementById("pdf2").files[0];
+
+    if (pdf1) {
+        formData.append("pdf1", pdf1);
+    }
+
+    if (pdf2) {
+        formData.append("pdf2", pdf2);
+    }
+
+    fetch("/students/update/", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.success) {
+            alert("Solicitud enviada correctamente");
+        } else {
+            alert("Error enviando solicitud");
+        }
+
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Error del servidor");
+    });
+}
+</script>
+
+</body>
+</html>
